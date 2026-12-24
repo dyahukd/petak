@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Petak sudoku garden</title>
+<meta name="description" content="A pixel-art sudoku garden. Every puzzle is freshly grown, from Basic to Expert.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd0dc">
+<meta property="og:title" content="Petak, a sudoku garden">
+<meta property="og:description" content="Fill the grid and grow nine flowers. A new puzzle every time you play.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%235a3357' d='M2 0h5v1h1v1h1v5H8v1H7v1H2V8H1V7H0V2h1V1h1z'/%3E%3Cpath fill='%23ff9db3' d='M2 1h2v1h1V1h2v1h1v2H7v1h1v2H7v1H5V7H4v1H2V7H1V5h1V4H1V2h1z'/%3E%3Cpath fill='%23ffe08a' d='M3 3h3v3H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
+<!-- numbers and Z only: in Pixelify Sans, 5 reads as S and Z as 2 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;text=0123456789%3AZ&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="home">
+
+<div class="backdrop" aria-hidden="true">
+  <canvas id="scene"></canvas>
+  <canvas class="cloud"></canvas>
+  <canvas class="cloud"></canvas>
+</div>
+
+<main class="home" id="home">
+  <h1><canvas id="logo" aria-hidden="true"></canvas><span class="sr">Petak</span></h1>
+  <p class="intro">A little sudoku garden, new every time.</p>
+  <div class="menu">
+    <canvas class="bunny" id="homeBunny" aria-hidden="true"></canvas>
+    <button class="btn resume" id="resume" hidden></button>
+    <div class="levels" id="levels"></div>
+  </div>
+</main>
+
+<main class="play" id="play">
+  <header class="bar">
+    <button class="btn square" id="goHome" aria-label="Back to levels"></button>
+    <p class="status"><strong id="levelName"></strong> <span id="clock" role="timer">0:00</span></p>
+    <button class="btn square" id="pause" title="Key: P" aria-label="Pause"></button>
+    <button class="btn square" id="sound" aria-label="Sound"></button>
+  </header>
+
+  <section class="table" aria-label="Puzzle">
+    <div class="perch">
+      <p class="bubble" id="bubble" role="status"></p>
+      <canvas class="bunny" id="bunny" aria-hidden="true"></canvas>
+    </div>
+    <div class="frame">
+      <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+      <div class="cover" id="pauseCover" hidden>
+        <p>Paused</p>
+        <button class="btn" id="carryOn">Carry on</button>
+      </div>
+    </div>
+    <div class="bed" id="bed" role="group" aria-label="Numbers"></div>
+  </section>
+
+  <section class="side" aria-label="Tools">
+    <div class="tools">
+      <button class="btn" id="undo" title="Key: Z">Undo</button>
+      <button class="btn" id="redo" title="Key: Y">Redo</button>
+      <button class="btn" id="erase" title="Key: Backspace">Erase</button>
+      <button class="btn" id="notes" title="Key: N" aria-pressed="false">Notes</button>
+      <button class="btn" id="hint" title="Key: H">Hint</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="showWrong"><span class="box"></span>Point out mistakes</label>
+  </section>
+</main>
+
+<dialog id="win" aria-labelledby="winTitle">
+  <canvas class="bunny" id="winBunny" aria-hidden="true"></canvas>
+  <h2 id="winTitle">Your garden is in bloom!</h2>
+  <div class="row" id="winPlants" aria-hidden="true"></div>
+  <dl class="score" id="score"></dl>
+  <div class="actions">
+    <button class="btn main" id="again">New puzzle</button>
+    <button class="btn" id="winHome">Change level</button>
+  </div>
+</dialog>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<script src="js/sudoku.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
